@@ -1,0 +1,129 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-color: #CDB4DB;
+    color: #393124;
+    text-align: center;
+}
+h1{
+     font-size: clamp(2rem,5vw,3rem);
+}
+.container{
+    height: 80vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.game{
+    height: 70vmin;
+    width: 65vmin;
+    background-color: #FFC8DD;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5vmin;
+    border-radius: 12px;
+
+}
+.box{
+    height: 18vmin;
+    width: 18vmin;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 7px 0 rgb(27, 22, 22) ;
+    font-size: 4rem;
+    color: #78BDD0;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+.box:active{
+    transform: translateY(7px);
+    box-shadow: 0 0 ;
+}
+
+.reset{
+    width: 130px;
+    max-width: 40vw;
+    height: 50px;
+    background-color: #7890d0;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 6px 0 rgb(128, 128, 167);
+    transition: all 0.1s ease;
+    position: relative;
+    cursor: pointer;
+    margin-right:10px;
+}
+.reset:active{
+    transform: translateY(6px);
+    box-shadow: 0 0 0 ;
+}
+
+.new{
+    width: 130px;
+    max-width: 40vw;
+    height: 50px;
+    background-color: #bcd078;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 6px 0 rgb(93, 98, 81);
+    transition: all 0.1s ease;
+    position: relative;
+    cursor: pointer;
+}
+.new:active{
+    transform: translateY(6px);
+    box-shadow: 0 0 0 ;
+}
+#msg{
+    color: rgb(47, 98, 105);
+   font-size: clamp(1.8rem,5vw,3rem);
+    font-weight: 900;
+}
+.msg-container{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+}
+.hide{
+    display: none;
+}
+
+
+
+@media (max-width:600px){
+
+    .game{
+        width:90vmin;
+        height:90vmin;
+    }
+    .container{
+        display: flex;
+        height: 65vh;
+        justify-content:center;
+        align-items:flex-start;
+        
+    }
+    .box{
+        width:28vmin;
+        height:28vmin;
+        font-size:3rem;
+    }
+
+    .reset,
+    .new{
+        width:140px;
+        margin:8px;
+        bottom: 100px;
+    }
+
+}
