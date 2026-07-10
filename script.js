@@ -52,6 +52,7 @@ const showWinner = (winner) =>{
     disableBoxes();
 }
 const checkWinner = () => {
+   let winnerFound = false;
   for (let pattern of winPatterns) {
     let pos1Val = boxes[pattern[0]].innerText;
     let pos2Val = boxes[pattern[1]].innerText;
@@ -59,17 +60,25 @@ const checkWinner = () => {
 
     if(pos1Val != "" && pos2Val != "" && pos3Val != ""){
         if(pos1Val === pos2Val && pos2Val === pos3Val){
+          winnerFound =true;
             showWinner(pos1Val);
             return;
-            
         }
     }
   }
-};
 
+  let filledBoxes = 0;
+  for (let box of boxes){
+    if (box.innerText!==""){
+      filledBoxes++;
+
+    }
+  }
+  if(filledBoxes === 9 && !winnerFound){
+    msg.innerText = "GAME DRAW !";
+    msgContainer.classList.remove("hide");
+  }
+};
 newGameBtn.addEventListener("click",resetGame);
 resetBtn.addEventListener("click",resetGame);
-
-
-
 
